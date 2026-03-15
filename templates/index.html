@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Empathy Engine</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:600px;
+margin:auto;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+textarea{
+width:90%;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.result{
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎙️ Empathy Engine</h1>
+
+<p>AI-powered emotional speech synthesis</p>
+
+<form method="POST">
+
+<textarea name="text" rows="5"
+placeholder="Type your message here..."></textarea>
+
+<br><br>
+
+<button type="submit">Generate Voice</button>
+
+</form>
+
+{% if emotion %}
+
+<div class="result">
+
+<h3>Detected Emotion: {{emotion}}</h3>
+
+<p>{{explanation}}</p>
+
+</div>
+
+{% endif %}
+
+{% if audio_ready %}
+
+<audio controls>
+<source src="/audio" type="audio/mpeg">
+</audio>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
